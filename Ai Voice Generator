@@ -1,0 +1,58 @@
+<patch>
+  <file path="App.tsx">
+    <replace>const [selectedVoice, setSelectedVoice] = useState&lt;string&gt;('Kore');</replace>
+    <replace>const [selectedVoice, setSelectedVoice] = useState&lt;string&gt;('Adam');</replace>
+    <replace>const voiceOptions = [
+    { value: 'Kore', label: 'Kore (Standard Male)' },
+    { value: 'Puck', label: 'Puck (Standard Female)' },
+    { value: 'Fenrir', label: 'Fenrir (Deep Male)' },
+    { value: 'Zephyr', label: 'Zephyr (Soft Female)' },
+    { value: 'Charon', label: 'Charon (Calm Male)' },
+  ];</replace>
+    <replace>const voiceOptions = [
+    { value: 'Adam', label: 'Adam (Male)' },
+    { value: 'Emma', label: 'Emma (Female)' },
+    { value: 'Brian', label: 'Brian (Deep Male)' },
+    { value: 'Sarah', label: 'Sarah (Soft Female)' },
+  ];</replace>
+  </file>
+  <file path="services/geminiService.ts">
+    <replace>
+export async function generateVoice(scriptText: string, voiceName: string): Promise&lt;string&gt; {
+  const response = await ai.models.generateContent({
+    model: 'gemini-2.5-flash-preview-tts',
+    contents: [{ parts: [{ text: scriptText }] }],
+    config: {
+      responseModalities: [Modality.AUDIO],
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName: voiceName },
+        },
+      },
+    },
+  });</replace>
+    <replace>
+const voiceMap: { [key: string]: string } = {
+  'Adam': 'Kore',   // Male
+  'Emma': 'Puck',   // Female
+  'Brian': 'Fenrir', // Deep Male
+  'Sarah': 'Zephyr', // Soft Female
+};
+
+export async function generateVoice(scriptText: string, voiceName: string): Promise&lt;string&gt; {
+  const apiVoiceName = voiceMap[voiceName] || 'Kore'; // Default to 'Kore' if not found
+
+  const response = await ai.models.generateContent({
+    model: 'gemini-2.5-flash-preview-tts',
+    contents: [{ parts: [{ text: scriptText }] }],
+    config: {
+      responseModalities: [Modality.AUDIO],
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName: apiVoiceName },
+        },
+      },
+    },
+  });</replace>
+  </file>
+</patch>
